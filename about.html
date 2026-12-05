@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="./assets/EdBryn-logo-saffron.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ed-Bryn Projects</title>
+    <link href="./src/output.css" rel="stylesheet">
+    <script src="./theme.js"></script>
+  <script defer src="scroll.js"></script>
+
+  
+  <style>
+    .hide {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateX(-100%);
+      transition: all 1s ease-out;
+    }
+
+    .show {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateX(0);
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+<body class="bg-page text-ink font-sans">
+  <!-- Hero / Intro -->
+  
+      <span class="bg-surface text-ink px-4 py-4 flex flex-wrap items-center justify-between gap-4 shadow-md">
+
+
+   <!-- Logo -->
+        <a href="./index.html" class="flex-shrink-0">
+          <img src="./assets/EdBryn-logo-saffron.svg" class="h-12 w-auto" alt="Ed-Bryn Projects Logo">
+        </a>
+
+   <!-- Hamburger Button (mobile only) -->
+        <button id="menu-btn" class="block md:hidden text-2xl text-ink focus:outline-none">
+          <i class="fa fa-bars"></i>
+        </button>
+
+ <!-- Nav links -->
+        <nav id="menu" class="hidden w-full8 sm:flex-col  md:flex md:flex-row flex-col gap-6 md:gap-6 text-sm md:text-base md:w-auto">
+          <a href="./index.html" class="hover:underline hover:text-accent-text   m-3 md:m-0">Home</a>
+          <a href="./about.html" class="hover:underline hover:text-accent-text text-heading font-semibold underline decoration-saffron decoration-4 underline-offset-8 m-3 md:m-0">About</a>
+          <a href="./projects.html" class="hover:underline hover:text-accent-text  m-3 md:m-0">Projects</a>
+          <a href="./investors.html" class="hover:underline hover:text-accent-text  m-3 md:m-0">Investors</a>
+          <a href="./careers.html" class="hover:underline hover:text-accent-text  m-3 md:m-0">Careers</a>
+          <a href="./publications.html" class="hover:underline hover:text-accent-text  m-3 md:m-0">Publications</a>
+        </nav>
+
+         <!-- Simple Mobile Menu Toggle Script -->
+  <script defer src="./mobbile_nav.js"></script>
+  </script>
+
+  <!-- CTA Button -->
+  <button id="theme-toggle" type="button" aria-pressed="false" class="flex items-center gap-2 text-sm md:text-base text-ink hover:text-accent-text px-3 py-2 rounded border border-line"><i class="fa fa-adjust" aria-hidden="true"></i><span>Dark mode</span></button>
+          <a href="./contact.html" class="bg-saffron text-prussian px-4 py-2 rounded text-sm md:text-base w-full md:w-auto text-center">
+    Request a Quote
+  </a>
+
+</span>
+
+  <section class="relative bg-[url('./assets/about_bg.png')] bg-no-repeat bg-cover text-saffron h-[50vh] flex items-center" style="  background-image: url('./assets/about_bg.png');">
+
+    <div class="absolute inset-0 bg-gradient-to-br from-prussian/85 to-coffee/80"></div>
+    <div class="relative max-w-5xl px-6">
+      <h1 class="text-5xl md:text-6xl font-bold">About Ed-Bryn</h1>
+    </div>
+  </section>
+  
+  <section class="bg-surface py-16 px-8">
+    <div class="max-w-5xl mx-auto text-center px-4 ">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-6">Who We Are</h1>
+      <p class="text-lg md:text-xl leading-relaxed">
+        Ed-Bryn Projects stands as a premier upstream oil and gas servicing company, positioned at the forefront of industry innovation. 
+        With a dedicated focus on excellence, we offer a comprehensive suite of services encompassing drilling engineering, 
+        subsurface studies, and production operations. Our commitment to delivering sustainable solutions is evident in our approach, 
+        where safety, efficiency, and environmental responsibility are paramount.
+      </p>
+    </div>
+  </section>
+<!-- Cards Section -->
+<section class="py-12 bg-page ">
+  <div class="w-full mx-auto px-12 grid gap-8 md:flex flex-col">
+    <!-- Card 1 -->
+    <div class="hide bg-surface p-8 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Innovation & Excellence</h2>
+      <p class="text-ink-muted text-base md:text-lg">
+        Driven by a passion for excellence, we continuously strive to exceed industry standards and meet the evolving needs of our clients. 
+        At Ed-Bryn Projects, innovation is not just a goal; it’s ingrained in our culture. By leveraging cutting-edge technologies and best practices, 
+        we empower our clients to navigate complex challenges and achieve their operational objectives with confidence.
+      </p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="hide bg-prussian p-8 text-center w-full">
+      <h2 class="text-2xl md:text-3xl font-bold text-saffron mb-4">Our Expertise</h2>
+      <p class="text-sand text-base md:text-lg">
+        Ed-Bryn Projects is a premier upstream oil and gas servicing company at the forefront of industry innovation. 
+        We deliver a comprehensive suite of services — from drilling engineering and subsurface studies to production operations — 
+        with safety, efficiency and environmental responsibility at the core of everything we do.
+      </p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="hide bg-surface p-8 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Safety & Sustainability</h2>
+      <p class="text-ink-muted text-base md:text-lg">
+        Our commitment to safety, efficiency, and environmental responsibility defines our approach. 
+        We deliver sustainable solutions that help our clients succeed while protecting people and the planet.
+      </p>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="hide bg-prussian p-8 text-center w-full">
+      <h2 class="text-2xl md:text-3xl font-bold text-saffron mb-4">Partner With Us</h2>
+      <p class="text-sand text-base md:text-lg">
+        Join us in shaping the future of upstream oil and gas services. 
+        Partner with Ed-Bryn Projects to experience the difference our dedication to excellence and innovation can bring to your projects.
+      </p>
+    </div>
+  </div>
+</section>
+
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="bg-surface py-16">
+    <div class="max-w-3xl mx-auto text-center px-4">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Shape the Future with Us</h2>
+      <p class="text-ink-muted mb-8">
+        Join us in shaping the future of upstream oil and gas services. Partner with Ed-Bryn Projects and experience the difference 
+        our unwavering dedication to excellence and innovation can make for your projects.
+      </p>
+      <a href="#contact" class="inline-block bg-saffron text-prussian px-8 py-3 rounded-full font-semibold hover:bg-saffron-hover transition">
+        Partner with Ed-Bryn Projects
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-prussian text-sand py-12 border-t-4 border-saffron">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- Footer Content -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        
+        <!-- Logo Section -->
+        <div class="flex flex-col items-start">
+          <img src="./assets/EdBryn-logo-saffron.svg" class="h-12 w-auto mb-4" alt="Ed-Bryn Projects Logo">
+          <p class="text-sm text-sand mb-4">
+            Leading the future of upstream oil and gas services with <span class="text-saffron font-semibold">innovation</span> and <span class="text-saffron font-semibold">excellence</span>.
+          </p>
+          
+          <!-- Contact Info -->
+          <div class="text-sm space-y-2">
+             <span class="text-saffron mb-2">Address:</span> 
+              <a href="map:projects@edbryn.com" class="hover:text-saffron transition">Plot 6, Techdaer Close
+Off Boskel Road,
+Odani New Layout
+Port Harcourt, Rivers State Nigeria</a>
+            <p class="text-sand">
+              <span class="text-saffron">Phone:</span> 
+              <a href="tel:+12345678901" class="hover:text-saffron transition">+1 (234) 567-8901</a>
+            </p>
+            <p class="text-sand">
+              <span class="text-saffron">Email:</span> 
+              <a href="mailto:projects@edbryn.com" class="hover:text-saffron transition">projects@edbryn.com</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Links Section -->
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <h3 class="text-saffron font-semibold mb-3">Company</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="./index.html" class="hover:text-saffron transition">Home</a></li>
+              <li><a href="./about.html" class="hover:text-saffron transition">About Us</a></li>
+              <li><a href="./projects.html" class="hover:text-saffron transition">Projects</a></li>
+              <li><a href="./publications.html" class="hover:text-saffron transition">Publications</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="text-saffron font-semibold mb-3">Connect</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="./investors.html" class="hover:text-saffron transition">Investors</a></li>
+              <li><a href="./careers.html" class="hover:text-saffron transition">Careers</a></li>
+              <li><a href="#contact" class="hover:text-saffron transition">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-prussian-light mt-8 pt-6 text-center text-sm text-sand/70">
+        <p>&copy; 2024 Ed-Bryn Projects. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

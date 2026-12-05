@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Ed-Bryn Projects colour system
+   Brand palette: raw values, mirrored in tailwind.config.js
+   ============================================================ */
+:root {
+  --prussian-blue: #003153;
+  --prussian-blue-light: #0b4f7c;
+  --saffron: #f4c430;
+  --saffron-hover: #d9a91a;
+  --amber-honey: #e1a140;
+  --dark-coffee: #3b2a1e;
+  --cream: #fbf7f0;
+  --white: #ffffff;
+  --sand: #e0d6c6;
+  --muted-text: #6b5a4c;
+}
+
+@layer base {
+  /* ---------- Light theme (default) ----------
+     Values are RGB triplets so Tailwind's opacity modifiers work. */
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+    --theme-page: 251 247 240;        /* cream: page background */
+    --theme-surface: 255 255 255;     /* white: cards, nav bar */
+    --theme-ink: 59 42 30;            /* dark coffee: body text */
+    --theme-ink-muted: 107 90 76;     /* muted text */
+    --theme-heading: 0 49 83;         /* prussian blue: headings */
+    --theme-accent-text: 11 79 124;   /* prussian light: accent text (saffron fails on light) */
+    --theme-line: 224 214 198;        /* sand: borders and dividers */
+  }
+
+  /* ---------- Dark theme ----------
+     Dark coffee page, prussian blue surfaces, cream text, saffron accents. */
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --theme-page: 59 42 30;           /* dark coffee */
+    --theme-surface: 0 49 83;         /* prussian blue */
+    --theme-ink: 251 247 240;         /* cream */
+    --theme-ink-muted: 224 214 198;   /* sand */
+    --theme-heading: 251 247 240;     /* cream */
+    --theme-accent-text: 244 196 48;  /* saffron */
+    --theme-line: 11 79 124;          /* prussian light */
+  }
+
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+}

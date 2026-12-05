@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="./assets/EdBryn-logo-saffron.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vookst</title>
+  <!--   <link href="./src/output.css" rel="stylesheet"> -->
+     <link href="./src/output.css" rel="stylesheet">
+     
+     <script src="./theme.js"></script>
+  <style>
+    /* No additional styles needed here */
+    .typewriterContainer
+    {
+      display: inline-block;
+    }
+    #typewriter{
+     width:100%;
+     white-space: nowrap;
+     overflow: hidden; 
+     border-right: 5px solid;
+     animation:
+      cursor .4s step-end infinite alternate;
+    }
+/* Blinking cursor */
+@keyframes cursor{
+  50% { border-color:transparent  }
+}
+  </style>
+
+  <script>
+  // preloading images
+  const images = ["oil_scene1.jpg","oil_scene2.jpg","oil_scene3.jpg"];
+  images.forEach(image => { new Image().src = `./assets/${image}`; });
+
+  let currentIndex = 0;
+  let activeBg = 1;
+  function changeBackground() {
+    const nextIndex = (currentIndex + 1) % images.length;
+    const currentBgId = `vookst_bg${activeBg}`;
+    const nextBgId = `vookst_bg${activeBg === 1 ? 2 : 1}`;
+
+    const currentBg = document.getElementById(currentBgId);
+    const nextBg = document.getElementById(nextBgId);
+
+    nextBg.style.backgroundImage = `url(./assets/${images[nextIndex]})`;
+    nextBg.style.opacity = '1';
+    currentBg.style.opacity = '0';
+
+    activeBg = activeBg === 1 ? 2 : 1;
+    currentIndex = nextIndex;
+  }
+
+  // one onload to run everything
+  window.onload = function() {
+    // typewriter for all .typewriter elements
+    document.querySelectorAll('.typewriter').forEach(el => {
+      const content = el.textContent;  // or innerHTML if you need tags
+      el.textContent = ''; // clear it
+      for (let i = 0; i < content.length; i++) {
+        setTimeout(() => {
+          el.textContent += content.charAt(i);
+        }, 350 * i);
+      }
+    });
+
+    // background rotation
+    setInterval(changeBackground, 4000);
+  };
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="./mobile.css">
+<!-- Tailwind CSS CDN (if not already included) -->
+
+
+<body class="font-sans">
+  <header class="text-cream">
+    <!-- Top Bar -->
+    <div class="flex flex-col sm:flex-row justify-between bg-prussian items-center text-sm">
+      <span class="py-2 sm:py-4 bg-saffron text-prussian w-full sm:w-auto text-center px-2">
+        Monday - Saturday: 8AM - 5PM
+      </span>
+
+      <span class="flex flex-col sm:flex-row items-center sm:space-x-6 px-4 py-2 space-y-2 sm:space-y-0">
+        <!-- Phone -->
+        <a href="tel:+234123567890" class="flex items-center space-x-2 text-cream hover:text-saffron">
+          <i class="fa fa-phone"></i>
+          <span>+234123567890</span>
+        </a>
+
+        <!-- Email -->
+        <a href="mailto:info@vookst.com" class="flex items-center space-x-2 text-cream hover:text-saffron">
+          <i class="fa fa-envelope"></i>
+          <span>info@vookst.com</span>
+        </a>
+      </span>
+    </div>
+
+    <!-- Main Navigation -->
+    <div class="bg-surface text-ink px-4 py-4 shadow-md">
+      <div class="flex items-center justify-between flex-wrap gap-4 max-w-7xl mx-auto">
+        <!-- Logo -->
+        <a href="./index.html" class="flex-shrink-0">
+          <img src="./assets/EdBryn-logo-saffron.svg" class="h-12 w-auto" alt="Ed-Bryn Projects Logo">
+        </a>
+
+        <!-- Hamburger Button (mobile only) -->
+        <button id="menu-btn" class="block md:hidden text-2xl text-ink focus:outline-none">
+          <i class="fa fa-bars"></i>
+        </button>
+
+        <!-- Nav links -->
+        <nav id="menu" class="hidden text-center w-full8 sm:flex-col  md:flex md:flex-row flex-col gap-6 md:gap-6 text-sm md:text-base md:w-auto">
+          <a href="./index.html" class="hover:underline hover:text-accent-text text-heading font-semibold underline decoration-saffron decoration-4 underline-offset-8  m-3 md:m-0">Home</a>
+          <a href="./about.html" class="hover:underline hover:text-accent-text  m-3 md:m-0">About</a>
+          <a href="./projects.html" class="hover:underline hover:text-accent-text  m-3 md:m-0">Projects</a>
+          <a href="./investors.html" class="hover:underline hover:text-accent-text  m-3 md:m-0">Investors</a>
+          <a href="./careers.html" class="hover:underline hover:text-accent-text  m-3 md:m-0">Careers</a>
+          <a href="./publications.html" class="hover:underline hover:text-accent-text  m-3 md:m-0">Publications</a>
+        </nav>
+
+         <!-- Simple Mobile Menu Toggle Script -->
+  <script defer src="./mobbile_nav.js"></script>
+  </script>
+
+        <!-- CTA Button -->
+        <button id="theme-toggle" type="button" aria-pressed="false" class="flex items-center gap-2 text-sm md:text-base text-ink hover:text-accent-text px-3 py-2 rounded border border-line"><i class="fa fa-adjust" aria-hidden="true"></i><span>Dark mode</span></button>
+          <a href="./contact.html" class="bg-saffron text-prussian px-4 py-2 rounded text-sm md:text-base text-center w-full md:w-auto">
+          Request a Quote
+        </a>
+      </div>
+    </div>
+  </header>
+
+ 
+</body>
+
+
+
+  <div class="relative h-[70vh] md:h-screen overflow-hidden">
+  <!-- Background layers -->
+  <div id="vookst_bg1" class="absolute inset-0 transition-opacity duration-1000 ease-in-out bg-cover bg-center" style="background-image: url('./assets/oil_scene1.jpg');"></div>
+  <div id="vookst_bg2" class="absolute inset-0 transition-opacity duration-1000 ease-in-out bg-cover bg-center opacity-0"></div>
+  <!-- Brand gradient overlay for legibility -->
+  <div class="absolute inset-0 z-[1] bg-gradient-to-br from-prussian/85 to-coffee/80"></div>
+
+  <!-- Content -->
+  <div id="vookst_content" class="relative z-10 h-full flex flex-col items-center justify-center text-cream font-bold px-4">
+    <h5 class="text-base sm:text-lg mb-2 border-t-2 p-1">Welcome to</h5>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl text-center">Vookst Energy</h1>
+    <p class="text-sm sm:text-base md:text-xl text-center my-6 sm:my-8 max-w-3xl">
+      An Exploration and Production Integrated Project Management Company; executing Field Development Programs, Wells Turnkey Projects, Turnkey Oil and Gas Infrastructure Engineering, and Construction projects including Hydrocarbon Processing Facilities, pipelines, Manifolds and platforms. We provide facilities O and M services for clients to world-class standards
+    </p>
+    <a href="" class="border-t-2 text-cream px-4 sm:px-6 py-2 sm:py-3 mt-4 hover:scale-110 duration-200 text-sm sm:text-base">
+      Get Started
+    </a>
+  </div>
+</div>
+
+
+  <main class=" bg-surface ">
+   
+   <section class="bg-coffee py-16 text-cream">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-12">About Vookst Energy</h2>
+    <p class="max-w-3xl mx-auto text-sand mb-16">
+      Vookst Energy stands at the forefront of the energy sector, delivering innovative solutions that drive efficiency, optimize performance, and maximize returns.
+      With unmatched expertise across drilling engineering, subsurface studies, and production operations, we are not just shaping the future of energy—we are leading it.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      
+      <div class="typewriterContainer" >
+        <p class="typewriter text-4xl font-bold text-saffron" id="typewriter1">Drilling</p>
+        <p class="mt-2 text-sand">Engineering precision that maximizes efficiency and reduces risks in complex projects.</p>
+      </div>
+
+      <div class="typewriterContainer">
+        <p class="typewriter text-4xl font-bold text-saffron" id="typewriter2" >Subsurface</p>
+        <p class="mt-2 text-sand">Advanced studies and modeling that unlock deeper insights for resource potential.</p>
+      </div>
+
+      <div class="typewriterContainer">
+        <p class="typewriter text-4xl font-bold text-saffron" id="typewriter3">Operations</p>
+        <p class="mt-2 text-sand">Seamless production support ensuring optimal performance and long-term returns.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+    <section class="py-16 bg-page">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-12">Our Services</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+          <div class="bg-surface p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+            <h3 class="text-xl font-semibold mb-4">Exploration & Production</h3>
+            <p class="text-ink-muted">Comprehensive solutions from exploration to production, ensuring efficient resource management and maximized output.</p>
+          </div>
+          <div class="bg-surface p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+            <h3 class="text-xl font-semibold mb-4">Field Development</h3>
+            <p class="text-ink-muted">Strategic planning and execution of field development programs tailored to client needs.</p>
+          </div>
+          <div class="bg-surface p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+            <h3 class="text-xl font-semibold mb-4">Turnkey Projects</h3>
+            <p class="text-ink-muted">End-to-end project management delivering turnkey solutions for wells and infrastructure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="py-12 bg-surface space-y-4">
+  
+  <div class="flex flex-col md:flex-row items-center gap-8">
+    <!-- Text content -->
+    <div class="flex flex-col w-full md:w-1/2 px-6">
+      <h5 class="text-accent-text text-lg font-semibold mb-2">Our Services</h5>
+      <h2 class="text-3xl font-bold mb-4">Advanced Subsurface Solutions</h2>
+      <p class="text-xl leading-relaxed pr-0 md:pr-20 pl-4">
+        Explore the depths with confidence using our advanced subsurface services. From reservoir characterization to wellbore integrity, we employ cutting-edge techniques for accurate analysis and optimized production. Partner with us to unlock the full potential of your subsurface assets.
+      </p>
+    </div>
+
+    <!-- Image -->
+    <div class="w-full md:w-1/2 flex justify-center">
+      <img src="./assets/card_image1.png" alt="Subsurface Services" 
+           class="w-full md:w-11/12 object-contain rounded-lg shadow-lg">
+    </div>
+  </div>
+
+
+  <div class="flex flex-col md:flex-row-reverse items-center gap-8">
+    <!-- Text content -->
+    <div class="flex flex-col w-full md:w-1/2 px-6">
+      <h5 class="text-accent-text text-lg font-semibold mb-2">Our Services</h5>
+      <h2 class="text-3xl font-bold mb-4">Advanced Well Completion Solutions</h2>
+      <p class="text-xl leading-relaxed pr-0 md:pr-20 pl-4">
+        Harness the power of cutting-edge technology and technical expertise with our comprehensive well completion services. From intricate downhole equipment installation to precise reservoir access, we engineer tailored solutions for optimal production and reservoir management. Maximize efficiency and performance with our advanced well completion techniques.      </p>
+    </div>
+
+    <!-- Image -->
+    <div class="w-full md:w-1/2 flex justify-center">
+      <img src="./assets/card_image2.png" alt="Subsurface Services" 
+           class="w-full md:w-11/12 object-contain rounded-lg shadow-lg">
+    </div>
+
+    
+  </div>
+
+  <div class="flex flex-col md:flex-row items-center gap-8">
+    <!-- Text content -->
+    <div class="flex flex-col w-full md:w-1/2 px-6">
+      <h5 class="text-accent-text text-lg font-semibold mb-2">Our Services</h5>
+      <h2 class="text-3xl font-bold mb-4">Optimized Production Solutions</h2>
+      <p class="text-xl leading-relaxed pr-0 md:pr-20 pl-4">
+       Unlock peak production potential with our advanced production services. From reservoir analysis to facility optimization, we engineer tailored solutions for efficient extraction and processing. Trust our expertise to enhance your production operations and maximize returns.”    </div>
+
+    <!-- Image -->
+    <div class="w-full md:w-1/2 flex justify-center">
+      <img src="./assets/card_image3.png" alt="Subsurface Services" 
+           class="w-full md:w-11/12 object-contain rounded-lg shadow-lg">
+    </div>
+</section>
+
+<div class="relative h-[70vh] md:h-[85vh] overflow-hidden bg-cover bg-center" style="background-image: url('./assets/vookst_skyscraper.png');">
+  <div class="absolute inset-0 z-0 bg-gradient-to-br from-prussian/85 to-coffee/80"></div>
+  <div class="relative z-10 h-full flex flex-col items-center justify-center text-cream font-bold px-4">
+    <h5 class="text-base sm:text-lg mb-5 border-t-2 p-1">Vookst Energy</h5>
+    <h1 class="text-3xl sm:text-4xl md:text-4xl text-center mt-2">Investment and Partnerships</h1>
+    <p class="text-base sm:text-lg md:text-lg text-center my-6 sm:my-8 max-w-2xl">
+      Join us in our journey to redefine the landscape of energy. We welcome investors and partners to collaborate with our dynamic team. Together, we’ll seize new opportunities, innovate, and create lasting value. Let’s forge a prosperous future together.
+    </p>
+    <a href="" class="border-t-2 text-cream px-4 sm:px-6 py-2 sm:py-3 mt-4 hover:scale-110 duration-200 text-sm sm:text-base">
+      LEARN MORE →
+    </a>
+  </div>
+</div>
+
+    </main><!-- Footer -->
+  <footer class="bg-prussian text-sand py-12 border-t-4 border-saffron">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- Footer Content -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        
+        <!-- Logo Section -->
+        <div class="flex flex-col items-start">
+          <img src="./assets/EdBryn-logo-saffron.svg" class="h-12 w-auto mb-4" alt="Ed-Bryn Projects Logo">
+          <p class="text-sm text-sand mb-4">
+            Leading the future of upstream oil and gas services with <span class="text-saffron font-semibold">innovation</span> and <span class="text-saffron font-semibold">excellence</span>.
+          </p>
+          
+          <!-- Contact Info -->
+          <div class="text-sm space-y-2">
+            <p class="text-sand">
+               <p class="text-sand">
+              <span class="text-saffron mb-2">Address:</span> 
+              <a href="map:info@vookstenergy.com" class="hover:text-saffron transition">Plot 6, Techdaer Close
+Off Boskel Road,
+Odani New Layout
+Port Harcourt, Rivers State Nigeria</a>
+
+            </p>
+              <span class="text-saffron">Phone:</span> 
+              <a href="tel:+12345678901" class="hover:text-saffron transition">+1 (234) 567-8901</a>
+            </p>
+            <p class="text-sand">
+              <span class="text-saffron">Email:</span> 
+              <a href="mailto:info@vookstenergy.com" class="hover:text-saffron transition">info@vookstenergy.com</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Links Section -->
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <h3 class="text-saffron font-semibold mb-3">Company</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="./index.html" class="hover:text-saffron transition">Home</a></li>
+              <li><a href="./about.html" class="hover:text-saffron transition">About Us</a></li>
+              <li><a href="./projects.html" class="hover:text-saffron transition">Projects</a></li>
+              <li><a href="./publications.html" class="hover:text-saffron transition">Publications</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="text-saffron font-semibold mb-3">Connect</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="./investors.html" class="hover:text-saffron transition">Investors</a></li>
+              <li><a href="./careers.html" class="hover:text-saffron transition">Careers</a></li>
+              <li><a href="#contact" class="hover:text-saffron transition">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-prussian-light mt-8 pt-6 text-center text-sm text-sand/70">
+        <p>&copy; 2024 Vookst Energy. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
